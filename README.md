@@ -1,8 +1,7 @@
-# Hackaton-HAX
-Este não é apenas um repositório. É o epicentro da inovação, a prova viva de que a tecnologia pode transformar o impossível em realidade. Na Infinity Hackathon em Belo Horizonte, a equipe Hax se uniu com um único propósito: desafiar o status quo e construir uma solução que não apenas atenda a um problema, mas o reinvente.
 <p align="center">
-  <img src="assets/banner_hax_principal.png" height="800" alt="Fênix HAX"/>
+  <img src="assets/banner_principal.png" height="800" alt="Fênix HAX"/>
 </p>
+Este não é apenas um repositório. É o epicentro da inovação, a prova viva de que a tecnologia pode transformar o impossível em realidade. Na Infinity Hackathon em Belo Horizonte, a equipe Hax se uniu com um único propósito: desafiar o status quo e construir uma solução que não apenas atenda a um problema, mas o reinvente.
 
 <h1 align="center">Portfólio HAX - Fênix em Ascensão 🔥</h1>
 
@@ -69,7 +68,7 @@ Para manter o ambiente saudável, produtivo e organizado, siga estas orientaçõ
 ---
 
 <p align="center">
-  <img src="assets/banner_hax_secundario.png" width="800" alt="Fênix HAX Coding"/>
+  <img src="assets/banner_secundario.png" width="800" alt="Fênix HAX Coding"/>
 </p>
 
 ## Por que participar?
