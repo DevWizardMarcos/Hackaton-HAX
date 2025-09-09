@@ -1,7 +1,10 @@
-echo ".venv/
-__pycache__/
+echo "__pycache__/
 *.pyc
+*.pyo
+*.pyd
 .env
+.venv/
+*.db
+*.sqlite3
 .DS_Store
-*.log
 " > .gitignore
