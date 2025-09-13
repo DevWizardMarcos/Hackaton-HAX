@@ -1,0 +1,629 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #E50914;
+    --dark-bg: #141414;
+    --card-bg: #1F1F1F;
+    --border-color: #333333;
+    --text-light: #FFFFFF;
+    --text-dark: #8C8C8C;
+    --green-accent: #238636;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    height: 100%;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-container {
+    flex-grow: 1;
+}
+
+.header {
+    background-color: var(--dark-bg);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1.5px;
+}
+
+.logo-icon {
+    background-color: var(--primary-color);
+    padding: 5px 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 35px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 1px;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--text-light);
+    color: var(--text-light);
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.main-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.profile-sidebar {
+    flex: 1;
+    min-width: 280px;
+}
+
+.user-avatar {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+}
+
+.user-info h1 {
+    font-size: 24px;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.user-info p {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-top: 4px;
+    word-break: break-word;
+}
+
+.user-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Adicione esta regra para alinhar os ícones no perfil */
+.user-info p i.fa-fw {
+    width: 20px; /* Largura fixa para todos os ícones */
+    margin-right: 8px; /* Espaçamento à direita */
+}
+
+.edit-profile-btn {
+    width: 100%;
+    padding: 8px;
+    background-color: #21262d;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+.edit-profile-btn:hover {
+    background-color: #30363d;
+}
+
+.user-skills {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-badge {
+    background-color: var(--green-accent);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.skill-badge i {
+    font-size: 18px;
+}
+
+/* Adicione este novo bloco de CSS */
+
+.user-social-links {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap; /* Permite que os ícones quebrem a linha se não couberem */
+    gap: 15px; /* Espaçamento entre os ícones */
+}
+
+.user-social-links a {
+    color: var(--text-dark); /* Cor padrão do ícone */
+    font-size: 28px; /* Tamanho do ícone */
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease; /* Efeito suave */
+}
+
+.user-social-links a:hover {
+    color: var(--primary-color); /* Muda de cor ao passar o mouse */
+    transform: scale(1.1); /* Aumenta um pouco de tamanho */
+}
+
+.main-content {
+    flex: 2.5;
+    min-width: 300px;
+}
+
+.repo-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.add-repo-btn {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 1px;
+}
+
+.repo-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.repo-card {
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    padding: 16px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+}
+
+.repo-card-image-container {
+    width: 100%;
+    max-height: 180px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #0d1117;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.repo-card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.repo-card-image-container img[src=""] {
+    content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-image"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>');
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.repo-card h3 a {
+    margin: 0;
+    color: #58a6ff;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.repo-card p {
+    color: var(--text-dark);
+    font-size: 15px;
+    margin: 0;
+}
+
+.repo-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.repo-actions button {
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.repo-actions button:hover {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.loader {
+    border: 4px solid var(--border-color);
+    border-top: 4px solid #58a6ff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px 0;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: #161b22;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-light);
+    box-sizing: border-box;
+}
+
+.form-group input[type="file"] {
+    padding: 3px;
+}
+
+.image-preview-container {
+    margin-top: 10px;
+}
+
+.image-preview {
+    max-width: 200px;
+    max-height: 120px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    display: none;
+}
+
+.image-preview[src] {
+    display: block;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-save {
+    background-color: var(--green-accent);
+    color: white;
+}
+
+.btn-cancel {
+    background-color: #30363d;
+    color: var(--text-light);
+}
+
+.footer {
+    background-color: var(--card-bg);
+    padding-top: 40px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.social-media span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.social-media a {
+    color: var(--text-light);
+    font-size: 24px;
+    margin: 0 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+@media (max-width: 992px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .profile-sidebar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .repo-list {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 85px;
+        right: 0;
+        width: 100%;
+        background-color: var(--dark-bg);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        border-top: 1px solid var(--border-color);
+        display: none;
+        z-index: 100;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        margin: 10px 0;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-menu .header-buttons {
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .nav-menu .btn {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .nav-menu .btn-login {
+        margin-right: 0;
+    }
+
+    .main-container {
+        padding: 0 15px;
+        gap: 20px;
+    }
+
+    .user-info h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .repo-header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .add-repo-btn {
+        width: 100%;
+    }
+}
+
+/* Adicione este novo bloco de CSS para o botão de ícone */
+
+/* Garante o alinhamento de todos os botões no header */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Espaçamento entre os botões */
+}
+
+/* Estilo principal para o novo botão de ícone */
+.btn-icon {
+    background: none; /* Sem fundo */
+    border: none; /* Sem borda */
+    /* padding: 8px; Área de clique um pouco maior */
+    cursor: pointer;
+    color: var(--text-light); /* Cor branca, usando sua variável */
+    font-size: 30px; /* Tamanho do ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease, transform 0.3s ease; /* Efeito suave */
+}
+
+/* Efeito ao passar o mouse */
+.btn-icon:hover {
+    color: var(--primary-color); /* Muda para a cor primária ao passar o mouse */
+    transform: scale(1.1); /* Efeito de zoom sutil */
+}
+
+/* Ajuste para o menu móvel */
+@media (max-width: 768px) {
+    .nav-menu .btn-icon {
+        padding: 10px;
+        font-size: 24px; /* Ícone um pouco maior no menu móvel */
+    }
+
+    /* Garante que o container dos botões alinhe o ícone corretamente no menu móvel */
+    .nav-menu .header-buttons {
+        align-items: center;
+    }
+}

@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #E50914;
+    --dark-bg: #141414;
+    --card-bg: #1F1F1F;
+    --text-light: #FFFFFF;
+    --text-dark: #8C8C8C;
+    --border-color: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.header {
+    background-color: var(--dark-bg);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1500px;
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1.5px;
+}
+
+.logo-icon {
+    background-color: var(--primary-color);
+    padding: 5px 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.nav-menu {
+    display: flex;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 30px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 1px;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--text-light);
+    color: var(--text-light);
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* Arquivo: style.css */
+
+/* ... (outras regras do header) ... */
+
+
+/* Estilo para o novo botão de ícone de usuário */
+.btn-user-icon {
+    /* Removemos estilos de botão padrão como fundo e borda */
+    background: none;
+    border: none;
+    padding: 0 10px;
+    /* Adiciona um pequeno espaço horizontal */
+    margin-left: 4px;
+    /* Cria um espaço entre ele e o botão "Cadastre-se" */
+
+    /* Ajuda a alinhar verticalmente com os outros botões */
+    display: flex;
+    align-items: center;
+}
+
+.btn-user-icon i {
+    font-size: 24px;
+    /* Tamanho do ícone (ajuste como preferir) */
+    color: var(--text-light);
+    /* Cor branca, usando nossa variável :root */
+    transition: transform 0.2s ease;
+    /* Efeito suave para a animação */
+}
+
+/* Efeito ao passar o mouse por cima do ícone */
+.btn-user-icon:hover i {
+    transform: scale(1.15);
+    /* Aumenta um pouco o ícone para dar feedback */
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.footer {
+    background-color: var(--card-bg);
+    padding-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.social-media span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.social-media a {
+    color: var(--text-light);
+    font-size: 24px;
+    margin: 0 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+/* --- ESTILOS DA PÁGINA DE PORTFÓLIO --- */
+.portfolio-project {
+    padding: 80px 0;
+}
+
+.portfolio-project .container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.project-title {
+    font-size: 48px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Carrossel Menor e Quadrado */
+#project-carousel {
+    max-width: 600px;
+    margin: 40px auto;
+    /* A LINHA display: none; FOI REMOVIDA DAQUI */
+}
+
+#project-carousel .carousel-inner {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+}
+
+#project-carousel .carousel-item {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--card-bg);
+    transition: transform 0.6s ease-in-out;
+}
+
+#project-carousel .carousel-item.active {
+    display: flex;
+}
+
+.carousel-item-square {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#project-carousel .carousel-item img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    border: none;
+}
+
+.project-details {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.project-details p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-dark);
+}
+
+.project-details strong {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.participants-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.participant-item {
+    text-align: center;
+    width: 80px;
+}
+
+.participant-link {
+    position: relative;
+    display: inline-block;
+    color: var(--text-light);
+    transition: transform 0.2s ease;
+}
+
+.participant-link:hover {
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+
+.participant-icon {
+    font-size: 32px;
+}
+
+.participant-name {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-top: 8px;
+    word-wrap: break-word;
+}
+
+.portfolio-links {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.portfolio-links h2 {
+    margin-bottom: 30px;
+}
+
+.social-icons .social-link {
+    position: relative;
+    display: inline-block;
+    color: var(--text-light);
+    font-size: 48px;
+    margin: 0 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons .social-link:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.edit-controls {
+    background-color: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px dashed var(--border-color);
+}
+
+.form-control {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    border-color: var(--border-color);
+}
+
+.form-control:focus {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+}
+
+.remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    line-height: 25px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 1050;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.remove-btn:hover {
+    opacity: 1;
+}
+
+/* --- ESTILOS RESPONSIVOS --- */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 70%;
+        height: 100vh;
+        background-color: var(--dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .nav-menu.active {
+        display: flex;
+        transform: translateX(0);
+    }
+
+    .nav-menu a {
+        margin: 0 35px;
+        font-size: 20px;
+        font-weight: 600;
+    letter-spacing: 1.2px;
+    }
+
+    .nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 35px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .header .header-buttons {
+        display: none;
+    }
+
+    .nav-menu .header-buttons {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border-color);
+        align-items: center;
+    }
+
+    .nav-menu .header-buttons .btn {
+        width: 80%;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .nav-menu .btn-login {
+        margin-right: 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+
+
+
+

@@ -1,0 +1,502 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #E50914;
+    --dark-bg: #141414;
+    --card-bg: #1F1F1F;
+    --text-light: #FFFFFF;
+    --text-dark: #8C8C8C;
+    --border-color: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+/* Arquivo: style.css */
+
+/* --- HEADER --- */
+.header {
+    background-color: var(--dark-bg);
+    padding: 20px 0; /* Espaçamento vertical do cabeçalho */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1500px;
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1.5px;
+}
+
+.logo-icon {
+    background-color: var(--primary-color);
+    padding: 5px 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+/* O nav-menu agora não tem mais margem automática */
+.nav-menu {
+    display: flex;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+
+    /* AQUI AUMENTAMOS O ESPAÇAMENTO */
+    margin: 0 35px; /* Aumenta o espaço entre os links "Home", "Explorar", "Blog" */
+
+    font-weight: 600;
+    letter-spacing: 1.2px;
+
+}
+
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 1px;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--text-light);
+    color: var(--text-light);
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Header */
+/* .header {
+    background-color: var(--dark-bg);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1500px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1.5px;
+}
+
+.logo-icon {
+    background-color: var(--primary-color);
+    padding: 5px 8px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 30px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 1px;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--text-light);
+    color: var(--text-light);
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+} */
+
+/* Hero Section */
+.hero {
+    background-image: url('../images/robo.png');
+    background-size: cover;
+    background-position: center;
+    text-align: left;
+    padding: 120px 0;
+    position: relative;
+}
+
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+/* Seção de Vídeo */
+.video-section {
+    padding: 80px 0;
+}
+.video-container {
+    position: relative;
+    text-align: center;
+}
+.video-placeholder {
+    width: 100%;
+    height: auto;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px #fff,      
+                0 0 10px #fff,    
+                0 0 20px #fff;     
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+/* ESTILOS DO LOGO SOBRE O VÍDEO FORAM REMOVIDOS DAQUI */
+
+/* Seção de Tendências */
+.tendencias {
+    padding: 80px 0;
+}
+.tendencias-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+.tendencias-text {
+    flex: 1;
+}
+.tendencias-text h2 {
+    text-align: left;
+}
+.tendencias-text p {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+.tendencias-image {
+    flex: 1;
+    box-shadow: 0px 0px 100px -20px red;
+}
+.tendencias-image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Seção de Feedbacks */
+.feedbacks {
+    padding: 80px 0;
+    text-align: center;
+}
+/* .feedback-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.feedback-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.feedback-card h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.feedback-card p {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    min-height: 80px;
+    flex-grow: 1; 
+
+} */
+
+/* SUBSTITUA SUAS REGRAS ANTIGAS POR ESTAS */
+
+/* SUBSTITUA TODAS AS SUAS REGRAS DE FEEDBACK POR ESTAS
+*/
+
+.feedback-card {
+    /* background-color: var(--card-bg); */
+    background-color:rgba(237, 233, 229, 0.031);
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    flex-shrink: 0;
+
+    /* 1. FORÇANDO O TAMANHO FIXO DO CARD */
+    height: 520px; 
+    
+    /* 2. ORGANIZANDO O CONTEÚDO INTERNO EM UMA COLUNA */
+    display: flex;
+    flex-direction: column;
+}
+
+.feedback-card img {
+    /* 3. FIXANDO O TAMANHO DA IMAGEM */
+    width: 100%;       /* Ocupa toda a largura do card */
+    height: 250px;     /* Altura fixa para a imagem */
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+    object-position: center; /* Centraliza a imagem dentro do espaço */
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.feedback-card h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    /* Impede que o nome encolha se for muito grande */
+    flex-shrink: 0;
+}
+
+.feedback-card p {
+    font-size: 14px;
+    color: var(--text-dark);
+    
+    /* 4. FAZENDO O TEXTO OCUPAR O ESPAÇO RESTANTE */
+    flex-grow: 1;
+    
+    /* 5. ADICIONANDO SCROLL SE O TEXTO FOR MUITO GRANDE */
+    overflow-y: auto; /* Adiciona uma barra de rolagem vertical APENAS se necessário */
+    margin-bottom: 20px;
+    padding-right: 10px; /* Espaço para a barra de rolagem não colar no texto */
+}
+
+.feedback-card .stars {
+    color: #FFD700;
+    margin-top: auto; /* Empurra as estrelas para a base do card */
+    flex-shrink: 0;
+}
+
+.stars {
+    color: #FFD700;
+}
+#feedbackCarousel .carousel-control-prev,
+#feedbackCarousel .carousel-control-next {
+    width: 5%;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--card-bg);
+    padding-top: 40px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+.footer-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin: 0 15px;
+}
+.social-media span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+.social-media a {
+    color: var(--text-light);
+    font-size: 24px;
+    margin: 0 10px;
+}
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+/* Animação de Rolagem (Scroll Reveal) */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- ESTILOS RESPONSIVOS --- */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+@media (max-width: 992px) {
+    .tendencias-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .tendencias-text h2 {
+        text-align: center;
+    }
+    .tendencias-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 30px;
+    }
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 70%;
+        height: 100vh;
+        background-color: var(--dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+    .nav-menu a {
+        margin: 20px 0;
+        font-size: 20px;
+    }
+    .nav-toggle {
+        display: block;
+    }
+    .nav-menu .header-buttons {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border-color);
+        align-items: center;
+    }
+    .nav-menu .header-buttons .btn {
+        width: 80%;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .nav-menu .btn-login {
+        margin-right: 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+@keyframes neon-pulse {
+  from {
+    box-shadow: 0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #fff;
+  }
+  to {
+    box-shadow: 0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #fff;
+  }
+}
