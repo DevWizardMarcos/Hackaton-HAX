@@ -31,9 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const repoImagePreview = document.getElementById('repo-image-preview');
     const repoLinkInput = document.getElementById('repo-link');
     const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    const headerButtons = document.querySelector('.header-buttons');
-    const headerContainer = document.querySelector('.header-container');
+    const mobileMenu = document.getElementById('mobile-menu');
 
     // --- DICIONÁRIOS DE MAPEAMENTO ---
     const skillToIconMap = { 'html': 'devicon-html5-plain', 'html5': 'devicon-html5-plain', 'css': 'devicon-css3-plain', 'css3': 'devicon-css3-plain', 'javascript': 'devicon-javascript-plain', 'js': 'devicon-javascript-plain', 'react': 'devicon-react-original', 'react native': 'devicon-react-original', 'angular': 'devicon-angularjs-plain', 'vue': 'devicon-vuejs-plain', 'node.js': 'devicon-nodejs-plain', 'nodejs': 'devicon-nodejs-plain', 'python': 'devicon-python-plain', 'java': 'devicon-java-plain', 'c#': 'devicon-csharp-plain', 'php': 'devicon-php-plain', 'git': 'devicon-git-plain', 'github': 'devicon-github-original', 'figma': 'devicon-figma-plain', 'docker': 'devicon-docker-plain', 'sql': 'devicon-mysql-plain', 'mysql': 'devicon-mysql-plain', 'postgresql': 'devicon-postgresql-plain' };
@@ -68,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- FUNÇÕES DO MODAL DE REPOSITÓRIO ---
-    function openRepoModal(repo = null) { repoForm.reset(); repoImagePreview.src = ''; repoImagePreview.style.display = 'none'; if (repo) { repoModalTitle.textContent = 'Editar Repositório'; repoIdInput.value = repo.id; repoNameInput.value = repo.name; repoDescriptionInput.value = repo.description; repoLinkInput.value = repo.link; if (repo.image) { repoImagePreview.src = repo.image; repoImagePreview.style.display = 'block'; } } else { repoModalTitle.textContent = 'Adicionar Repositório'; repoIdInput.value = ''; } repoModal.classList.remove('hidden'); }
+    function openRepoModal(repo = null) { repoForm.reset(); repoImagePreview.src = ''; repoImagePreview.style.display = 'none'; if (repo) { repoModalTitle.textContent = 'Editar Projeto'; repoIdInput.value = repo.id; repoNameInput.value = repo.name; repoDescriptionInput.value = repo.description; repoLinkInput.value = repo.link; if (repo.image) { repoImagePreview.src = repo.image; repoImagePreview.style.display = 'block'; } } else { repoModalTitle.textContent = 'Adicionar Projeto'; repoIdInput.value = ''; } repoModal.classList.remove('hidden'); }
     function closeRepoModal() { repoModal.classList.add('hidden'); }
     async function handleRepoFormSubmit(event) {
         event.preventDefault();
@@ -79,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (repoIdInput.value) { userRepositories = userRepositories.map(repo => (repo.id === id ? newRepo : repo)); } else { userRepositories.push(newRepo); }
         saveRepositories(); displayRepositories(); closeRepoModal();
     }
-    function deleteRepository(id) { if (confirm('Tem certeza que deseja excluir este repositório?')) { userRepositories = userRepositories.filter(repo => repo.id !== id); saveRepositories(); displayRepositories(); } }
+    function deleteRepository(id) { if (confirm('Tem certeza que deseja excluir este projeto?')) { userRepositories = userRepositories.filter(repo => repo.id !== id); saveRepositories(); displayRepositories(); } }
 
     // --- FUNÇÕES DE CARREGAMENTO E EXIBIÇÃO ---
     function displayUserData(user) {
@@ -91,32 +89,57 @@ document.addEventListener('DOMContentLoaded', () => {
         userProfileElement.innerHTML = profileHTML;
         document.getElementById('edit-profile-btn').addEventListener('click', openEditModal);
     }
+
     function displayRepositories() {
-        if (userRepositories.length === 0) { repoListElement.innerHTML = '<p>Nenhum repositório adicionado. Clique em "Adicionar Repositório" para começar.</p>'; return; }
-        repoListElement.innerHTML = userRepositories.map(repo => `<div class="repo-card"><div class="repo-actions"><button class="edit-repo-btn" data-repo-id="${repo.id}" aria-label="Editar repositório"><i class="fas fa-pencil-alt"></i></button><button class="delete-repo-btn" data-repo-id="${repo.id}" aria-label="Excluir repositório"><i class="fas fa-trash-alt"></i></button></div><a href="${repo.link}" target="_blank" rel="noopener noreferrer" class="repo-link-image"><div class="repo-card-image-container"><img src="${repo.image || ''}" alt="Imagem do repositório ${repo.name}"></div></a><h3><a href="${repo.link}" target="_blank" rel="noopener noreferrer">${repo.name}</a></h3><p>${repo.description || 'Sem descrição.'}</p></div>`).join('');
+        // NOVO: Verifica o número de projetos e controla a visibilidade do botão "Adicionar Projeto"
+        if (userRepositories.length >= 6) {
+            addRepoBtn.style.display = 'none'; // Esconde o botão se o limite for atingido
+        } else {
+            addRepoBtn.style.display = 'block'; // Mostra o botão se houver espaço
+        }
+
+        if (userRepositories.length === 0) {
+            repoListElement.innerHTML = '<p>Nenhum projeto adicionado. Clique em "Adicionar Projeto" para começar.</p>';
+            return;
+        }
+
+        repoListElement.innerHTML = userRepositories.map(repo => `<div class="repo-card"><div class="repo-actions"><button class="edit-repo-btn" data-repo-id="${repo.id}" aria-label="Editar projeto"><i class="fas fa-pencil-alt"></i></button><button class="delete-repo-btn" data-repo-id="${repo.id}" aria-label="Excluir projeto"><i class="fas fa-trash-alt"></i></button></div><a href="${repo.link}" target="_blank" rel="noopener noreferrer" class="repo-link-image"><div class="repo-card-image-container"><img src="${repo.image || ''}" alt="Imagem do projeto ${repo.name}"></div></a><h3><a href="${repo.link}" target="_blank" rel="noopener noreferrer">${repo.name}</a></h3><p>${repo.description || 'Sem descrição.'}</p></div>`).join('');
+        
         document.querySelectorAll('.edit-repo-btn').forEach(button => button.addEventListener('click', (e) => { const repoId = e.currentTarget.dataset.repoId; const repoToEdit = userRepositories.find(repo => repo.id === repoId); if (repoToEdit) openRepoModal(repoToEdit); }));
         document.querySelectorAll('.delete-repo-btn').forEach(button => button.addEventListener('click', (e) => { const repoId = e.currentTarget.dataset.repoId; deleteRepository(repoId); }));
     }
-    function saveRepositories() { try { localStorage.setItem('userRepositories', JSON.stringify(userRepositories)); } catch (error) { console.error("Erro ao salvar repositórios:", error); alert("Não foi possível salvar os repositórios. A imagem pode ser muito grande e excedeu o limite de armazenamento do navegador (geralmente 5-10MB). Tente com uma imagem menor."); } }
+
+    function saveRepositories() { try { localStorage.setItem('userRepositories', JSON.stringify(userRepositories)); } catch (error) { console.error("Erro ao salvar projetos:", error); alert("Não foi possível salvar os projetos. A imagem pode ser muito grande e excedeu o limite de armazenamento do navegador (geralmente 5-10MB). Tente com uma imagem menor."); } }
+    
     async function loadProfileAndRepos() {
         const savedProfileData = localStorage.getItem('userProfile'); if (savedProfileData) { currentUserData = JSON.parse(savedProfileData); displayUserData(currentUserData); } else { try { userProfileElement.innerHTML = '<div class="loader"></div>'; const userResponse = await fetch(`https://api.github.com/users/octocat`); if (!userResponse.ok) throw new Error('Usuário padrão não encontrado!'); currentUserData = await userResponse.json(); currentUserData.skills = ['HTML5', 'JavaScript', 'Git', 'GitHub']; localStorage.setItem('userProfile', JSON.stringify(currentUserData)); displayUserData(currentUserData); } catch (error) { userProfileElement.innerHTML = `<p style="color: red;">${error.message}</p>`; } }
-        const savedReposData = localStorage.getItem('userRepositories'); if (savedReposData) { userRepositories = JSON.parse(savedReposData); } else { userRepositories = [{ id: 'repo-1', name: 'Spoon-Knife', description: 'This repo is for demonstration purposes only.', image: '', link: 'https://github.com/octocat/Spoon-Knife' }, { id: 'repo-2', name: 'Hello-World', description: 'My first repository on GitHub!', image: '', link: 'https://github.com/octocat/hello-world' },]; localStorage.setItem('userRepositories', JSON.stringify(userRepositories)); }
+        const savedReposData = localStorage.getItem('userRepositories'); if (savedReposData) { userRepositories = JSON.parse(savedReposData); } else { userRepositories = [{ id: 'repo-1', name: 'Spoon-Knife', description: 'Este é um projeto de demonstração.', image: '', link: '#' }, { id: 'repo-2', name: 'Hello-World', description: 'Meu primeiro projeto no GitHub!', image: '', link: '#' },]; localStorage.setItem('userRepositories', JSON.stringify(userRepositories)); }
         displayRepositories();
     }
     
-    // --- LÓGICA DO MENU RESPONSIVO ---
-    function manageHeaderButtons() { if (!headerButtons || !navMenu || !headerContainer || !navToggle) return; if (window.innerWidth <= 768) { if (!navMenu.contains(headerButtons)) { navMenu.appendChild(headerButtons); } } else { if (!headerContainer.contains(headerButtons)) { headerContainer.insertBefore(headerButtons, navToggle); } } }
-    if (navToggle && navMenu) { navToggle.addEventListener('click', () => { navMenu.classList.toggle('active'); }); }
+    // --- LÓGICA DO MENU HAMBURGUER (PORTFOLIO STYLE) ---
+    if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+    }
 
     // --- INICIALIZAÇÃO E EVENT LISTENERS ---
     avatarInput.addEventListener('change', (event) => { const file = event.target.files[0]; if (file && avatarPreview) { const reader = new FileReader(); reader.onload = (e) => { avatarPreview.src = e.target.result; avatarPreview.style.display = 'block'; }; reader.readAsDataURL(file); } });
     repoImageUploadInput.addEventListener('change', (event) => { const file = event.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = (e) => { repoImagePreview.src = e.target.result; repoImagePreview.style.display = 'block'; }; reader.readAsDataURL(file); } });
-    addRepoBtn.addEventListener('click', () => openRepoModal());
+    
+    // NOVO: Adiciona a verificação de limite ao clicar no botão
+    addRepoBtn.addEventListener('click', () => {
+        if (userRepositories.length >= 6) {
+            alert("Você atingiu o limite de 6 projetos. Para adicionar um novo, por favor, remova um existente.");
+            return; // Impede que o modal seja aberto
+        }
+        openRepoModal();
+    });
+
     cancelRepoBtn.addEventListener('click', closeRepoModal);
     repoForm.addEventListener('submit', handleRepoFormSubmit);
     cancelEditBtn.addEventListener('click', closeEditModal);
     editForm.addEventListener('submit', handleEditFormSubmit);
     loadProfileAndRepos();
-    manageHeaderButtons();
-    window.addEventListener('resize', manageHeaderButtons);
 });

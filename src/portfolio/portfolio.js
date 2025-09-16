@@ -1,5 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- CÓDIGO PARA O MENU HAMBURGUER ---
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu'); // Corrigido para o novo menu mobile
+
+    if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+    }
+    // --- FIM DO CÓDIGO DO MENU HAMBURGUER ---
+
+
+    // --- LÓGICA DA PÁGINA DE PORTFÓLIO ---
     let projectData = {
         name: "Projeto Hackathon",
         images: [],
@@ -8,13 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
             { name: "Usuário Um", profileUrl: "https://github.com/usuario1" },
             { name: "Usuário Dois", profileUrl: "https://github.com/usuario2" }
         ],
-        description: "Este projeto foi desenvolvido...",
-        links: [
-            "https://github.com/seu-usuario/repo-do-projeto",
-            "https://www.behance.net/seu-projeto"
-        ]
+        description: "Este projeto foi desenvolvido como parte do Hackathon da Infinity School...",
+        links: [ "https://github.com/seu-usuario/repo-do-projeto", "https://www.behance.net/seu-projeto" ]
     };
-
+    
     const projectCarousel = document.getElementById('project-carousel');
     const toggleEditModeBtn = document.getElementById('toggleEditMode');
     const saveChangesBtn = document.getElementById('saveChanges');
@@ -28,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const carouselEdit = document.getElementById('carousel-edit-controls');
     const participantsEdit = document.getElementById('participants-edit-controls');
     const linksEdit = document.getElementById('links-edit-controls');
-
     let isEditMode = false;
 
     function renderProject() {
@@ -39,28 +48,17 @@ document.addEventListener('DOMContentLoaded', () => {
         renderParticipants();
         renderPortfolioLinks();
     }
-    
-    // A LÓGICA AQUI AGORA FUNCIONA CORRETAMENTE
     function renderCarousel() {
-        if (projectData.images.length > 0) {
-            projectCarousel.classList.remove('d-none');
-        } else {
-            projectCarousel.classList.add('d-none');
-            return;
-        }
-
+        if (projectData.images.length > 0) { projectCarousel.classList.remove('d-none'); } else { projectCarousel.classList.add('d-none'); return; }
         carouselContainer.innerHTML = '';
         projectData.images.forEach((url, index) => {
             const item = document.createElement('div');
             item.className = `carousel-item ${index === 0 ? 'active' : ''}`;
             item.innerHTML = `<div class="carousel-item-square"><img src="${url}" class="d-block w-100" alt="Imagem ${index + 1} do projeto"></div>`;
-            if (isEditMode) {
-                item.innerHTML += `<button class="remove-btn" data-type="image" data-index="${index}">&times;</button>`;
-            }
+            if (isEditMode) { item.innerHTML += `<button class="remove-btn" data-type="image" data-index="${index}">&times;</button>`; }
             carouselContainer.appendChild(item);
         });
     }
-
     function renderParticipants() {
         participantsContainer.innerHTML = '';
         projectData.participants.forEach((participant, index) => {
@@ -71,9 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
             link.target = '_blank';
             link.className = 'participant-link';
             link.innerHTML = `<i class="fas fa-user participant-icon"></i>`;
-            if (isEditMode) {
-                link.innerHTML += `<button class="remove-btn" data-type="participant" data-index="${index}">&times;</button>`;
-            }
+            if (isEditMode) { link.innerHTML += `<button class="remove-btn" data-type="participant" data-index="${index}">&times;</button>`; }
             const name = document.createElement('p');
             name.className = 'participant-name';
             name.textContent = participant.name;
@@ -82,13 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
             participantsContainer.appendChild(participantItem);
         });
     }
-    
     function renderPortfolioLinks() {
-        if (projectData.links.length === 0 && !isEditMode) {
-            portfolioLinksSection.style.display = 'none';
-        } else {
-            portfolioLinksSection.style.display = 'block';
-        }
+        if (projectData.links.length === 0 && !isEditMode) { portfolioLinksSection.style.display = 'none'; } else { portfolioLinksSection.style.display = 'block'; }
         linksContainer.innerHTML = '';
         projectData.links.forEach((url, index) => {
             const iconClass = getIconForUrl(url);
@@ -97,13 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
             link.target = '_blank';
             link.className = 'social-link';
             link.innerHTML = `<i class="${iconClass}"></i>`;
-            if (isEditMode) {
-                link.innerHTML += `<button class="remove-btn" data-type="link" data-index="${index}">&times;</button>`;
-            }
+            if (isEditMode) { link.innerHTML += `<button class="remove-btn" data-type="link" data-index="${index}">&times;</button>`; }
             linksContainer.appendChild(link);
         });
     }
-
     function getIconForUrl(url) {
         if (!url) return 'fas fa-link';
         if (url.includes('github.com')) return 'fab fa-github';
@@ -113,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (url.includes('instagram.com')) return 'fab fa-instagram';
         return 'fas fa-link';
     }
-
     function enableEditMode() {
         isEditMode = true;
         toggleEditModeBtn.classList.add('d-none');
@@ -128,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderParticipants();
         renderPortfolioLinks();
     }
-    
     function disableEditMode(shouldSave) {
         isEditMode = false;
         if (shouldSave) {
@@ -146,10 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
         linksEdit.classList.add('d-none');
         renderProject();
     }
-    
     toggleEditModeBtn.addEventListener('click', enableEditMode);
     saveChangesBtn.addEventListener('click', () => disableEditMode(true));
-    
     document.getElementById('add-image-btn').addEventListener('click', () => {
         const fileInput = document.getElementById('new-image-file');
         const urlInput = document.getElementById('new-image-url');
@@ -161,7 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
             projectData.images.push(urlInput.value); renderCarousel(); urlInput.value = '';
         }
     });
-
     document.getElementById('add-participant-btn').addEventListener('click', () => {
         const nameInput = document.getElementById('new-participant-name');
         const urlInput = document.getElementById('new-participant-url');
@@ -173,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Por favor, preencha o nome e a URL do participante.');
         }
     });
-    
     document.getElementById('add-link-btn').addEventListener('click', () => {
         const input = document.getElementById('new-link-url');
         if (input.value) {
@@ -182,7 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
             input.value = '';
         }
     });
-
     document.body.addEventListener('click', (event) => {
         if (event.target.matches('.remove-btn')) {
             event.preventDefault();

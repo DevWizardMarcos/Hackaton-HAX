@@ -2,6 +2,7 @@
 
 :root {
     --primary-color: #E50914;
+    /* Cor principal do seu novo design */
     --dark-bg: #141414;
     --card-bg: #1F1F1F;
     --border-color: #333333;
@@ -34,86 +35,219 @@ body {
     flex-direction: column;
 }
 
-.main-container {
+main.main-container {
     flex-grow: 1;
 }
 
-.header {
-    background-color: var(--dark-bg);
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border-color);
+
+/* ===== HEADER ESTILO PORTFOLIO ===== */
+header {
+    width: 100%;
+    background-color: #000;
+    padding: 10px 0;
+    color: #f0f0f0;
 }
 
-.header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+.header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    padding: 0 50px;
 }
 
+.header .logo img {
+    width: 204px;
+    height: 57px;
+}
 
+.nav-links {
+    display: flex;
+}
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
+.nav-links a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0 20px;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #E50914;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.header-right {
     display: flex;
     align-items: center;
-    letter-spacing: 1.5px;
 }
 
-.logo-icon {
-    background-color: var(--primary-color);
-    padding: 5px 8px;
-    margin-right: 10px;
-    border-radius: 4px;
+.header-buttons {
+    display: flex;
+    align-items: center;
 }
 
-.nav-menu a {
-    color: var(--text-light);
+.header-buttons a {
     text-decoration: none;
-    margin: 0 35px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
+    color: #fff;
 }
 
-.btn {
-    padding: 10px 20px;
-    border-radius: 5px;
-    text-decoration: none;
+.header-btn {
+    padding: 6px 25px;
     font-weight: 600;
     cursor: pointer;
     border: none;
-    letter-spacing: 1px;
+    border-radius: 5px;
 }
 
 .btn-login {
     background-color: transparent;
-    border: 1px solid var(--text-light);
-    color: var(--text-light);
+    border: 1px solid #fff;
     margin-right: 10px;
 }
 
-.btn-primary {
-    background-color: var(--primary-color);
-    color: var(--text-light);
+.btn-login:hover {
+    transform: scale(1.05);
+    background: #C64132;
+    border-color: #C64132;
 }
 
+.btn-cadastro {
+    background-color: #E50914;
+    color: #fff;
+}
+
+.btn-cadastro:hover {
+    transform: scale(1.05);
+}
+
+.btn-user-icon {
+    background: none;
+    border: none;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+.btn-user-icon i {
+    font-size: 24px;
+    color: var(--text-light);
+    transition: transform 0.2s ease;
+}
+
+.btn-user-icon:hover i {
+    transform: scale(1.15);
+}
 
 .nav-toggle {
     display: none;
     background: none;
     border: none;
-    color: var(--text-light);
-    font-size: 24px;
     cursor: pointer;
+    color: white;
+    font-size: 28px;
+    z-index: 1100;
 }
 
+.mobile-menu {
+    display: none;
+}
+
+.mobile-menu-divider {
+    display: block;
+    width: 80%;
+    max-width: 250px;
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none;
+    }
+
+    .header-buttons {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .mobile-menu.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(10, 10, 10, 0.98);
+        z-index: 1000;
+    }
+
+    .mobile-menu a {
+        font-size: 28px;
+        margin: 15px 0;
+        color: white;
+        text-decoration: none;
+    }
+
+    .mobile-menu .header-btn {
+        width: 250px;
+        text-align: center;
+        padding: 12px 0;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .mobile-menu .btn-user-icon {
+        margin-top: 20px;
+    }
+
+    .mobile-menu .btn-user-icon i {
+        font-size: 32px;
+    }
+
+    .mobile-menu-divider {
+        display: block;
+        width: 80%;
+        max-width: 250px;
+        border-color: rgba(255, 255, 255, 0.2);
+        margin: 20px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0 20px;
+    }
+
+    .header .logo img {
+        width: 150px;
+        height: auto;
+    }
+}
+
+/* Main Content Layout (e todo o resto do seu CSS) */
 .main-container {
     max-width: 1200px;
     width: 100%;
-    margin: 20px auto;
+    margin: 40px auto;
     padding: 0 20px;
     display: flex;
     flex-wrap: wrap;
@@ -131,6 +265,7 @@ body {
     height: auto;
     border-radius: 50%;
     border: 1px solid var(--border-color);
+    object-fit: cover;
 }
 
 .user-info h1 {
@@ -146,15 +281,15 @@ body {
     word-break: break-word;
 }
 
+.user-info p i.fa-fw {
+    width: 20px;
+    margin-right: 8px;
+    text-align: center;
+}
+
 .user-info a {
     color: var(--primary-color);
     text-decoration: none;
-}
-
-/* Adicione esta regra para alinhar os ícones no perfil */
-.user-info p i.fa-fw {
-    width: 20px; /* Largura fixa para todos os ícones */
-    margin-right: 8px; /* Espaçamento à direita */
 }
 
 .edit-profile-btn {
@@ -167,10 +302,6 @@ body {
     cursor: pointer;
     font-weight: bold;
     margin-top: 16px;
-}
-
-.edit-profile-btn:hover {
-    background-color: #30363d;
 }
 
 .user-skills {
@@ -198,25 +329,23 @@ body {
     font-size: 18px;
 }
 
-/* Adicione este novo bloco de CSS */
-
 .user-social-links {
     margin-top: 16px;
     display: flex;
-    flex-wrap: wrap; /* Permite que os ícones quebrem a linha se não couberem */
-    gap: 15px; /* Espaçamento entre os ícones */
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .user-social-links a {
-    color: var(--text-dark); /* Cor padrão do ícone */
-    font-size: 28px; /* Tamanho do ícone */
+    color: var(--text-dark);
+    font-size: 28px;
     text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease; /* Efeito suave */
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .user-social-links a:hover {
-    color: var(--primary-color); /* Muda de cor ao passar o mouse */
-    transform: scale(1.1); /* Aumenta um pouco de tamanho */
+    color: var(--primary-color);
+    transform: scale(1.1);
 }
 
 .main-content {
@@ -234,13 +363,7 @@ body {
 }
 
 .add-repo-btn {
-    background-color: var(--primary-color);
-    color: var(--text-light);
     padding: 10px 15px;
-    border-radius: 5px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
     letter-spacing: 1px;
 }
 
@@ -348,6 +471,7 @@ body {
     }
 }
 
+/* Modais */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -376,12 +500,6 @@ body {
     overflow-y: auto;
 }
 
-.modal-content h2 {
-    margin-top: 0;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 10px;
-}
-
 .form-group {
     margin-bottom: 15px;
 }
@@ -404,10 +522,6 @@ body {
     box-sizing: border-box;
 }
 
-.form-group input[type="file"] {
-    padding: 3px;
-}
-
 .image-preview-container {
     margin-top: 10px;
 }
@@ -420,9 +534,32 @@ body {
     display: none;
 }
 
+.image-preview.avatar-preview {
+    border-radius: 50%;
+    max-width: 120px;
+}
+
 .image-preview[src] {
     display: block;
 }
+
+/* .form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-save {
+    background-color: var(--green-accent);
+    color: white;
+}
+
+.btn-cancel {
+    background-color: #30363d;
+    color: var(--text-light);
+} */
+
+/* Substitua pelo bloco atualizado abaixo */
 
 .form-buttons {
     display: flex;
@@ -432,11 +569,14 @@ body {
 
 .form-buttons button {
     flex-grow: 1;
-    padding: 10px;
+    padding: 12px 15px; /* Aumentamos o padding para mais altura e largura */
     border-radius: 6px;
     border: none;
     cursor: pointer;
+    font-size: 16px;      /* Aumentamos o tamanho da fonte */
     font-weight: bold;
+    letter-spacing: 0.5px;/* Adicionamos um leve espaçamento entre as letras */
+    transition: background-color 0.2s ease, transform 0.2s ease; /* Adicionamos uma transição suave */
 }
 
 .btn-save {
@@ -449,52 +589,121 @@ body {
     color: var(--text-light);
 }
 
-.footer {
-    background-color: var(--card-bg);
-    padding-top: 40px;
+/* EFEITO HOVER PARA OS BOTÕES */
+.btn-save:hover {
+    background-color: #2ea043; /* Um verde um pouco mais claro */
+    transform: translateY(-2px); /* Efeito de "levantar" o botão */
 }
 
-.footer-container {
+.btn-cancel:hover {
+    background-color: #404853; /* Um cinza um pouco mais claro */
+    transform: translateY(-2px); /* Efeito de "levantar" o botão */
+}
+
+/* Footer */
+
+/* --- FOOTER PORTFOLIO STYLE --- */
+.footer {
+    width: 100%;
+    background-color: #231F20;
+    color: #fff;
+    padding: 20px;
+}
+
+.container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
 .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--border-color);
+    justify-content: space-around;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 30px;
+    align-items: center;
+}
+
+.footer .logo img {
+    width: 204px;
+    height: 57px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
 }
 
 .footer-links a {
-    color: var(--text-light);
+    color: #fff;
     text-decoration: none;
-    margin: 0 15px;
+    font-size: 16px;
+    transition: color 0.3s ease;
 }
 
-.social-media span {
-    display: block;
-    margin-bottom: 10px;
-    color: var(--text-dark);
+.footer-links a:hover {
+    color: #C64132;
 }
 
-.social-media a {
-    color: var(--text-light);
-    font-size: 24px;
-    margin: 0 10px;
+.footer .social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-media {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.social-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #111;
+    transition: transform 0.3s ease;
+    margin-top: 5px;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
 }
 
 .footer-bottom {
     text-align: center;
-    padding: 20px 0;
-    font-size: 14px;
-    color: var(--text-dark);
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #555;
 }
 
+.footer-bottom p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+}
+
+/* Responsividade */
 @media (max-width: 992px) {
     .main-container {
         flex-direction: column;
@@ -509,30 +718,28 @@ body {
 }
 
 @media (max-width: 768px) {
-    .repo-list {
-        grid-template-columns: 1fr;
+
+    /* Header Responsivo */
+    .header-container {
+        justify-content: space-between;
     }
 
     .nav-menu {
         position: absolute;
-        top: 85px;
+        top: 60px;
+        /* Ajuste para caber na nova altura do header */
         right: 0;
         width: 100%;
-        background-color: var(--dark-bg);
+        background-color: #111;
         flex-direction: column;
         align-items: center;
         padding: 20px 0;
-        border-top: 1px solid var(--border-color);
         display: none;
         z-index: 100;
     }
 
     .nav-menu.active {
         display: flex;
-    }
-
-    .nav-menu a {
-        margin: 10px 0;
     }
 
     .nav-toggle {
@@ -546,6 +753,7 @@ body {
         margin-top: 15px;
         padding-top: 15px;
         border-top: 1px solid var(--border-color);
+        align-items: center;
     }
 
     .nav-menu .btn {
@@ -554,26 +762,29 @@ body {
         margin-bottom: 10px;
     }
 
-    .nav-menu .btn-login {
-        margin-right: 0;
+    .nav-menu .btn-user-icon {
+        width: 100%;
+        padding: 10px 0;
+        /* Ajusta padding para preencher a largura */
+        border-radius: 5px;
+        /* Mantém o border-radius */
+        margin-top: 5px;
+    }
+
+    .nav-menu .btn-user-icon i {
+        font-size: 24px;
+        /* Ícone um pouco maior no menu móvel */
+    }
+
+    /* Conteúdo Principal Responsivo */
+    .repo-list {
+        grid-template-columns: 1fr;
     }
 
     .main-container {
         padding: 0 15px;
         gap: 20px;
-    }
-
-    .user-info h1 {
-        font-size: 22px;
-    }
-
-    h2 {
-        font-size: 28px;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
+        margin-top: 20px;
     }
 
     .repo-header-container {
@@ -584,46 +795,10 @@ body {
     .add-repo-btn {
         width: 100%;
     }
-}
 
-/* Adicione este novo bloco de CSS para o botão de ícone */
-
-/* Garante o alinhamento de todos os botões no header */
-.header-buttons {
-    display: flex;
-    align-items: center;
-    gap: 20px; /* Espaçamento entre os botões */
-}
-
-/* Estilo principal para o novo botão de ícone */
-.btn-icon {
-    background: none; /* Sem fundo */
-    border: none; /* Sem borda */
-    /* padding: 8px; Área de clique um pouco maior */
-    cursor: pointer;
-    color: var(--text-light); /* Cor branca, usando sua variável */
-    font-size: 30px; /* Tamanho do ícone */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s ease, transform 0.3s ease; /* Efeito suave */
-}
-
-/* Efeito ao passar o mouse */
-.btn-icon:hover {
-    color: var(--primary-color); /* Muda para a cor primária ao passar o mouse */
-    transform: scale(1.1); /* Efeito de zoom sutil */
-}
-
-/* Ajuste para o menu móvel */
-@media (max-width: 768px) {
-    .nav-menu .btn-icon {
-        padding: 10px;
-        font-size: 24px; /* Ícone um pouco maior no menu móvel */
-    }
-
-    /* Garante que o container dos botões alinhe o ícone corretamente no menu móvel */
-    .nav-menu .header-buttons {
-        align-items: center;
+    /* Footer Responsivo */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
     }
 }
