@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Infinity School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
+
 <body>
     <header class="header">
         <div class="container">
@@ -14,9 +17,9 @@
                 <span class="logo-icon">IN</span> INFINITY SCHOOL
             </div>
             <nav class="nav-menu" id="nav-menu">
-                 <a href="#">Home</a>
-                 <a href="#">Explorar</a>
-                 <a href="#">Blog</a>
+                <a href="#">Home</a>
+                <a href="#">Explorar</a>
+                <a href="#">Blog</a>
             </nav>
             <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
                 <i class="fas fa-bars"></i>
@@ -54,40 +57,88 @@
         <section class="possibilities">
             <div class="container">
                 <h2>Veja as possibilidades</h2>
-                <p>Os profissionais de criação do mundo todo usam o Portfólio para divulgar seus trabalhos. Veja alguns exemplos abaixo.</p>
+                <p>Os profissionais de criação do mundo todo usam o Portfólio para divulgar seus trabalhos. Veja alguns
+                    exemplos abaixo.</p>
                 <button class="btn btn-secondary">Começar</button>
             </div>
         </section>
 
         <section class="feedbacks">
             <h2>Feedbacks</h2>
-            <div class="container feedback-grid">
-                <div class="feedback-card">
-                    <img src="./ad37011d269d2b63e7bcd9fe3ea48d9b86a5b423.png" alt="Foto de Bruna Santos">
-                    <h4>Bruna Santos - Designer</h4>
-                    <p>"Estou na Infinity a quase 1 ano e sou muito grata por todo o ensinamento bem didático e prático."</p>
-                    <div class="stars">
-                        ★★★★★
+            <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="d-flex justify-content-center">
+                            <div class="feedback-card mx-2">
+                                <img src="../images/Brunaa.jpeg" alt="Foto de Bruna Santos">
+                                <h4>Bruna Santos - Designer</h4>
+                                <p>"A experiência que estou tendo na infinity está sendo incrível, superou minha
+                                    espectativas. Mostrar como é na realidade o mercado de trabalho e ter projetos reais
+                                    faz total diferença para "o crescimento profissional"
+                                </p>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                            <div class="feedback-card mx-2 d-none d-md-block">
+                                <img src="../images/PaulaCCoelho.jpeg" alt="Foto de Paula Carregal">
+                                <h4>Paula Carregal - Programadora Full Stack</h4>
+                                <p>"Cada dia na Infinity me proporciona novas descobertas e aprendizados, gosto muito da
+                                    metodologia."</p>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                            <div class="feedback-card mx-2 d-none d-lg-block">
+                                <img src="../images/Kelly.jpeg" alt="Foto de Kelly Robson">
+                                <h4>Kelly Robson - Programadora Full Stack</h4>
+                                <p>"Estou gostando muito da Infinity porque além de ser 100% presencial, o conteúdo é
+                                    claro e bem estruturado, está sendo uma experiência ótima para mim."</p>
+                                <div class="stars">★★★★★</div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="d-flex justify-content-center">
+                            <div class="feedback-card mx-2">
+                                <img src="../images/Dayana.jpeg" alt="Foto de Dayana">
+                                <h4>Dayana Sena - Programadora Full Stack</h4>
+                                <p>"Gostei muito da Infinity School, é um ambiente diferenciado e inspirador, que dá até
+                                    vontade de morar lá. O ensino é completo, dinâmico e envolve os alunos. Com certeza,
+                                    uma experiência transformadora."</p>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                            <div class="feedback-card mx-2 d-none d-md-block">
+                                <img src="https://via.placeholder.com/150/CD853F/FFFFFF?Text=Juliana"
+                                    alt="Foto de Juliana Costa">
+                                <h4>Juliana Costa - Redatora</h4>
+                                <p>"Aprendi a criar portfólios que realmente chamam a atenção dos recrutadores. Fez toda
+                                    a diferença."</p>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                            <div class="feedback-card mx-2 d-none d-lg-block">
+                                <img src="https://via.placeholder.com/150/FF6347/FFFFFF?Text=Lucas"
+                                    alt="Foto de Lucas Pereira">
+                                <h4>Lucas Pereira - Ilustrador</h4>
+                                <p>"Plataforma excelente e comunidade muito ativa. Me senti motivado do início ao fim do
+                                    curso."</p>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="feedback-card">
-                    <img src="./foto.jpeg" alt="Foto de Paula Carregal">
-                    <h4>Paula Carregal - Programação Full Stack com IA</h4>
-                    <p>"Cada dia na Infinity me proporciona novas descobertas e aprendizados, gosto muito da metodologia."</p>
-                    <div class="stars">
-                        ★★★★★
-                    </div>
-                </div>
-                <div class="feedback-card">
-                    <img src="./WhatsApp Image 2025-09-08 at 22.10.59.jpeg" alt="Foto de Kelly Robson">
-                    <h4>Kelly Robson - Programação Full Stack com IA</h4>
-                    <p>"Estou gostando muito da Infinity porque além de ser 100% presencial, o conteúdo é claro e bem estruturado, está sendo uma experiência ótima para mim."</p>
-                    <div class="stars">
-                        ★★★★★
-                    </div>
-                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
             </div>
         </section>
+
     </main>
 
     <footer class="footer">
@@ -114,9 +165,8 @@
             </div>
         </div>
     </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
-
 </body>
-</html>
 
+</html>
