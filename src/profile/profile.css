@@ -22,7 +22,7 @@ html {
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Raleway', sans-serif;
     background-color: var(--dark-bg);
     color: var(--text-light);
     line-height: 1.6;
@@ -260,12 +260,14 @@ header {
 }
 
 .user-avatar {
-    width: 100%;
-    max-width: 280px;
-    height: auto;
+    width: 256px;
+    height: 256px;
     border-radius: 50%;
-    border: 1px solid var(--border-color);
+    border: 2px solid var(--border-color);
     object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    background: #222;
 }
 
 .user-info h1 {
@@ -528,7 +530,7 @@ header {
 
 .image-preview {
     max-width: 200px;
-    max-height: 120px;
+    max-height: 200px;
     border-radius: 4px;
     border: 1px solid var(--border-color);
     display: none;
@@ -536,7 +538,13 @@ header {
 
 .image-preview.avatar-preview {
     border-radius: 50%;
-    max-width: 120px;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+    background: #222;
+    display: block;
+    margin: 0 auto;
 }
 
 .image-preview[src] {
@@ -569,14 +577,18 @@ header {
 
 .form-buttons button {
     flex-grow: 1;
-    padding: 12px 15px; /* Aumentamos o padding para mais altura e largura */
+    padding: 12px 15px;
+    /* Aumentamos o padding para mais altura e largura */
     border-radius: 6px;
     border: none;
     cursor: pointer;
-    font-size: 16px;      /* Aumentamos o tamanho da fonte */
+    font-size: 16px;
+    /* Aumentamos o tamanho da fonte */
     font-weight: bold;
-    letter-spacing: 0.5px;/* Adicionamos um leve espaçamento entre as letras */
-    transition: background-color 0.2s ease, transform 0.2s ease; /* Adicionamos uma transição suave */
+    letter-spacing: 0.5px;
+    /* Adicionamos um leve espaçamento entre as letras */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    /* Adicionamos uma transição suave */
 }
 
 .btn-save {
@@ -591,13 +603,17 @@ header {
 
 /* EFEITO HOVER PARA OS BOTÕES */
 .btn-save:hover {
-    background-color: #2ea043; /* Um verde um pouco mais claro */
-    transform: translateY(-2px); /* Efeito de "levantar" o botão */
+    background-color: #2ea043;
+    /* Um verde um pouco mais claro */
+    transform: translateY(-2px);
+    /* Efeito de "levantar" o botão */
 }
 
 .btn-cancel:hover {
-    background-color: #404853; /* Um cinza um pouco mais claro */
-    transform: translateY(-2px); /* Efeito de "levantar" o botão */
+    background-color: #404853;
+    /* Um cinza um pouco mais claro */
+    transform: translateY(-2px);
+    /* Efeito de "levantar" o botão */
 }
 
 /* Footer */
@@ -801,4 +817,164 @@ header {
         flex-direction: column;
         text-align: center;
     }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #111;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 80%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0px 4px 20px rgba(229, 57, 53, 0.8);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content h2 {
+    color: #C64132;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #fff;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/*políticas de privacidade */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Conteúdo do card */
+.modal-content {
+    background: #111;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 80%;
+    box-shadow: 0px 4px 20px rgba(229, 57, 53, 0.8);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Botão fechar (X) */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #fff;
+}
+
+/* Animação */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #111;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 80%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0px 4px 20px rgba(229, 57, 53, 0.8);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content h2 {
+    color: #C64132;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #fff;
 }

@@ -22,9 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
             { name: "Usuário Dois", profileUrl: "https://github.com/usuario2" }
         ],
         description: "Este projeto foi desenvolvido como parte do Hackathon da Infinity School...",
-        links: [ "https://github.com/seu-usuario/repo-do-projeto", "https://www.behance.net/seu-projeto" ]
+        links: ["https://github.com/seu-usuario/repo-do-projeto", "https://www.behance.net/seu-projeto"]
     };
-    
+
     const projectCarousel = document.getElementById('project-carousel');
     const toggleEditModeBtn = document.getElementById('toggleEditMode');
     const saveChangesBtn = document.getElementById('saveChanges');
@@ -179,3 +179,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderProject();
 });
+
+// ===== Modal Privacidade =====
+const modal = document.getElementById('modalPoliticas');
+const abrirModalBtn = document.getElementById('abrir-modal');
+const fecharModalBtn = document.getElementById('fechar-modal');
+if (modal && abrirModalBtn && fecharModalBtn) {
+    abrirModalBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.style.display = 'flex';
+    });
+    fecharModalBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+    });
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') modal.style.display = 'none';
+    });
+}
