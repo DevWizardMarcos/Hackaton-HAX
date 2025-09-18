@@ -1,16 +1,51 @@
-import { Link } from "react-router-dom"
+import React from "react";
+import "../styles/senha"; // importa o CSS original
 
-export default function RedefinirSenha() {
+const RedefinirSenha = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Email enviado!"); 
+  };
+
   return (
-    <div className="redefinir-container">
-      <h1>Redefinir Senha</h1>
-      <form>
-        <input type="email" placeholder="Digite seu email" required />
-        <button type="submit">Enviar link de redefinição</button>
-      </form>
-      <p>
-        Lembrou da senha? <Link to="/login">Voltar para o login</Link>
-      </p>
+    <div>
+      <header>
+        <div className="logo-in">
+          <a href="/home">
+            <img
+              src={require("../Imagens/Logo padrão.png")}
+              alt="logo-infinity"
+              className="logo-in"
+            />
+          </a>
+        </div>
+      </header>
+
+      <div className="container">
+        <div className="imagem"></div>
+
+        <div className="formulario">
+          <form onSubmit={handleSubmit}>
+            <h1>Redefinir Senha</h1>
+            <h3 className="frase">Entre com seu email para redefinir:</h3>
+
+            <label htmlFor="email">Endereço de email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Digite seu email"
+              required
+            />
+
+            <button type="submit" className="enviar-btn">
+              Enviar
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
+
+export default RedefinirSenha;
